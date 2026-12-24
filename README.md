@@ -1,3 +1,4 @@
+## HEAD
 <p align="center">
   <img src="docs/images/app-icon.png" width="132" alt="Duy Mạnh Store app icon">
 </p>
@@ -126,3 +127,6 @@ Original portions of 3105 are distributed under the [GNU General Public License 
 The patch codec accepts the legacy `3105PATCH\0bplist` envelope and the current plain BPLIST/XML envelope. Schema versions 1–9 are supported, including `packageID`, `isPasswordProtected`, `publicContentKey`, `keyFingerprint`, `encryptedPayload`, and `keyAADVersion`.
 
 Runtime patching performs a persistent backup immediately before overwrite. Restore verifies the active replacement digest and restores the exact original bytes; after successful restore, transaction backup/staging artifacts are removed. The `.3105` library package is retained so the same patch can be enabled again and receives a fresh backup.
+=======
+# antih
+>>>>>>> 8447d4ee50cd907f8dca6e3f6eb1eab3e8c554cd
