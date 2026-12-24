@@ -18,44 +18,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-        - name: Select Xcode Version
+      - name: Select Xcode Version
         run: |
           sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
           xcodebuild -version
-
-      - name: Build Archive
-        run: |
-          xcodebuild clean archive \
-            -project ThreeOneOSFive.xcodeproj \
-            -scheme 3105 \
-            -configuration Release \
-            -archivePath build/3105.xcarchive \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            OTHER_CFLAGS="-Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=return-type -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-return-type -Wno-deprecated-declarations"
-
-      - name: Package IPA
-        run: |
-          mkdir -p Payload
-          cp -r build/3105.xcarchive/Products/Applications/3105.app Payload/
-          zip -r Duy-Manh-Store.ipa Payload
-          rm -rf Payload
-
-      - name: Upload IPA Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Duy-Manh-Store-IPA
-          path: Duy-Manh-Store.ipa
-          retention-days: 30
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
-        with:
-          name: "Duy Mạnh Store"
-          tag_name: "v2.0-${{ github.run_number }}"
-          files: Duy-Manh-Store.ipa
-          draft: false
-          prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
